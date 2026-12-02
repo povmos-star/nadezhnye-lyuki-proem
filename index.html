@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Проверка проёма за 5 минут — Надёжные Люки · v2.1</title>
-<meta name="version" content="2.1">
+<title>Проверка проёма за 5 минут — Надёжные Люки · v2.3</title>
+<meta name="version" content="2.3">
 <style>
   :root { color-scheme: light; font: 16px/1.55 system-ui, sans-serif; color: #172b27; background: #f1f5f2; }
   * { box-sizing: border-box; }
@@ -27,8 +27,8 @@
   :focus-visible { outline: 3px solid #1468a1; outline-offset: 2px; }
   .notice { background: #e9f2eb; padding: .8rem .95rem; border-radius: .6rem; }
   ul, ol { padding-left: 1.35rem; }
-  .telegram { display: inline-flex; align-items: center; min-height: 44px; padding: .65rem .95rem; color: white; background: #1a6149; border-radius: .55rem; text-decoration: none; font-weight: 650; max-width: 100%; overflow-wrap: anywhere; }
-  .telegram[aria-disabled="true"] { background: #476157; }
+  .whatsapp { display: inline-flex; align-items: center; min-height: 44px; padding: .65rem .95rem; color: white; background: #1a6149; border-radius: .55rem; text-decoration: none; font-weight: 650; max-width: 100%; overflow-wrap: anywhere; }
+  .whatsapp[aria-disabled="true"] { background: #476157; }
   @media (max-width: 380px) { .grid { grid-template-columns: 1fr; } }
   main, section { overflow-wrap: anywhere; }
   [hidden] { display: none !important; }
@@ -37,7 +37,7 @@
 <body>
 <main>
   <header>
-    <p class="brand">Надёжные Люки <span class="muted">· v2.1</span></p>
+    <p class="brand">Надёжные Люки <span class="muted">· v2.3</span></p>
     <h1>Проверка проёма за 5 минут</h1>
     <p>Узнайте, каких данных не хватает для подбора ревизионного люка. Заполните то, что уже известно. Любое поле можно пропустить.</p>
     <p class="notice">Это предварительный сбор данных, а не техническое заключение. Размер и модель люка, возможность открывания и доступа к оборудованию уточняются перед заказом. Размер проёма не равен посадочному размеру рамы. Время заполнения зависит от готовности замеров.</p>
@@ -58,7 +58,7 @@
       </div>
       <p class="muted">Размеры ниже относятся к одному проёму. Если проёмы разные, уточните остальные размеры в сообщении.</p>
       <label for="contact">Контакт для обратной связи <span class="muted">(необязательно)</span></label>
-      <input id="contact" name="contact" maxlength="160" placeholder="Ваш Telegram, телефон или email">
+      <input id="contact" name="contact" maxlength="160" placeholder="Ваш WhatsApp, телефон или email">
       <label for="surface">Какая отделка планируется?</label>
       <select id="surface" name="surface">
         <option value="">Пока не знаю</option>
@@ -97,7 +97,8 @@
       </select>
     </section>
     <p id="save-status" class="muted" role="status">Данные остаются на устройстве.</p>
-    <button type="submit">Получить результат</button>
+    <button type="submit">Подготовить заявку в WhatsApp</button>
+    <button type="button" class="secondary" id="clear-draft">Очистить черновик</button>
   </form>
   <section id="result" aria-labelledby="result-title" hidden>
     <h2 id="result-title" tabindex="-1">Результат проверки</h2>
@@ -109,14 +110,14 @@
     <p id="copy-status" role="status"></p>
     <h3>Как отправить заявку</h3>
     <ol>
-      <li>Проверьте сводку и нажмите «Скопировать сводку». Если автоматическое копирование недоступно, скопируйте выделенный текст через меню браузера.</li>
-      <li>Нажмите «Отправить заявку в Telegram». Откроется личный рабочий чат Олега. Если текст не подставился, вставьте скопированную сводку вручную.</li>
-      <li>В том же чате прикрепите общий вид проёма, фото оборудования и препятствий рядом. Если есть, добавьте план с размерами и раскладку плитки.</li>
-      <li>Проверьте получателя и нажмите «Отправить» в Telegram. Фотографии из HTML не передаются.</li>
+      <li>После заполнения нажмите «Подготовить заявку в WhatsApp»: откроется WhatsApp Олега с подготовленным текстом.</li>
+      <li>Проверьте получателя: Олег, +7 917 590-00-00. При необходимости дополните сообщение и прикрепите общий вид проёма, фото оборудования и препятствий рядом. Если есть, добавьте план с размерами и раскладку плитки.</li>
+      <li>Самостоятельно подтвердите отправку в WhatsApp. Форма не отправляет сообщение и фотографии автоматически.</li>
+      <li>Если WhatsApp не открылся или текст не подставился, скопируйте сводку кнопкой выше и нажмите «Открыть WhatsApp повторно». При отказе автоматического копирования скопируйте выделенный текст через меню браузера.</li>
     </ol>
-    <a id="telegram" class="telegram" role="link" aria-disabled="true">Отправить заявку в Telegram</a>
-    <p id="telegram-status" role="status">Получатель: Олег. Откройте чат и отправьте сводку и фотографии.</p>
-    <p class="muted">Заполнение и формирование сводки работают без интернета. Для отправки нужен интернет и доступ к Telegram. Данные передаются только после вашего действия в Telegram.</p>
+    <a id="whatsapp" class="whatsapp" role="link" aria-disabled="true">Открыть WhatsApp повторно</a>
+    <p id="whatsapp-status" role="status">Получатель заявки: Олег, +7 917 590-00-00.</p>
+    <p class="muted">Заполнение и формирование сводки работают без интернета. Для отправки нужен интернет и доступ к WhatsApp. Подготовленный текст передаётся WhatsApp при открытии ссылки; отправку сообщения подтверждаете вы.</p>
   </section>
 </main>
 <script>
@@ -127,18 +128,18 @@
   const summary = document.querySelector('#summary');
   const storageKey = 'nadezhnye-luki-proem-v1';
   const saveStatus = document.querySelector('#save-status');
-  const telegramRecipient = '+79175900000'; // Личный рабочий Telegram подтверждён владельцем 02.12.2026.
-  const telegramLink = document.querySelector('#telegram');
-  function updateTelegramLink() {
-    if (!telegramRecipient) return;
-    telegramLink.href = 'https://t.me/' + telegramRecipient + '?text=' + encodeURIComponent(summary.value);
-    telegramLink.target = '_blank';
-    telegramLink.rel = 'noopener noreferrer';
-    telegramLink.removeAttribute('aria-disabled');
-    document.querySelector('#telegram-status').textContent = 'Получатель: Олег, ' + telegramRecipient + '. Кнопка открывает чат; сообщение отправляете вы.';
+  const whatsappRecipient = '79175900000'; // WhatsApp Олега подтверждён владельцем 02.12.2026.
+  const whatsappLink = document.querySelector('#whatsapp');
+  function updateWhatsAppLink() {
+    if (!whatsappRecipient) return;
+    whatsappLink.href = 'https://wa.me/' + whatsappRecipient + '?text=' + encodeURIComponent(summary.value);
+    whatsappLink.target = '_blank';
+    whatsappLink.rel = 'noopener noreferrer';
+    whatsappLink.removeAttribute('aria-disabled');
+    document.querySelector('#whatsapp-status').textContent = 'Получатель: Олег, ' + whatsappRecipient + '. Подтвердите отправку в WhatsApp самостоятельно. Если чат не открылся, используйте кнопку повторного открытия.';
   }
-  telegramLink.addEventListener('click', event => {
-    if (!telegramRecipient || !prepareSummary()) event.preventDefault();
+  whatsappLink.addEventListener('click', event => {
+    if (!whatsappRecipient || !prepareSummary()) event.preventDefault();
   });
 
   // Prevent accidental native stepping without changing layout or entered values.
@@ -171,7 +172,10 @@
 
   function showTileFields() {
     tile.hidden = form.elements.surface.value !== 'Плитка';
-    for (const field of tile.querySelectorAll('input')) field.disabled = tile.hidden;
+    for (const field of tile.querySelectorAll('input')) {
+      field.disabled = tile.hidden;
+      if (tile.hidden) field.value = '';
+    }
   }
 
   function restore() {
@@ -219,7 +223,7 @@
 
     const unknown = 'уточнить';
     summary.value = [
-      'Заявка на подбор ревизионного люка — Надёжные Люки · v2.1',
+      'Заявка на подбор ревизионного люка — Надёжные Люки · v2.3',
       'Объект: ' + (data.object || unknown),
       'Роль: ' + (data.role || unknown),
       'Количество люков: ' + (data.quantity || unknown),
@@ -234,13 +238,39 @@
       'Препятствия: ' + (data.obstacle || unknown),
       tasks.length && 'Что уточнить или приложить: ' + tasks.join(' ')
     ].filter(Boolean).join('\n');
-    updateTelegramLink();
+    updateWhatsAppLink();
     document.querySelector('#copy-status').textContent = '';
     result.hidden = false;
   }
 
   restore();
   showTileFields();
+  // Remove obsolete tile dimensions from older drafts as well.
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (saved && tile.hidden) localStorage.setItem(storageKey, JSON.stringify(values()));
+  } catch {
+    saveStatus.textContent = 'Черновик не сохранился. Скопируйте сводку перед закрытием.';
+  }
+
+  document.querySelector('#clear-draft').addEventListener('click', () => {
+    if (!window.confirm('Очистить черновик и все введённые данные?')) return;
+    form.reset();
+    showTileFields();
+    result.hidden = true;
+    summary.value = '';
+    document.querySelector('#verdict').textContent = '';
+    document.querySelector('#tasks').replaceChildren();
+    document.querySelector('#copy-status').textContent = '';
+    whatsappLink.removeAttribute('href');
+    whatsappLink.setAttribute('aria-disabled', 'true');
+    try {
+      localStorage.removeItem(storageKey);
+      saveStatus.textContent = 'Черновик очищен. Новые данные будут сохраняться в этом браузере.';
+    } catch {
+      saveStatus.textContent = 'Поля очищены, но удалить сохранённый черновик не удалось. Очистите данные сайта в настройках браузера.';
+    }
+  });
 
   function handleInput() {
     showTileFields();
@@ -257,7 +287,9 @@
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    showResult();
+    if (!prepareSummary()) return;
+    // Synchronous user-initiated navigation prepares a draft, never sends it.
+    window.open(whatsappLink.href, '_blank', 'noopener,noreferrer');
     document.querySelector('#result-title').focus();
   });
 
