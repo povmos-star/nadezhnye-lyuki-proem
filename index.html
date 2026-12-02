@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка проёма за 5 минут — Надёжные Люки · v2.1</title>
+<meta name="version" content="2.1">
+<style>
+  :root { color-scheme: light; font: 16px/1.55 system-ui, sans-serif; color: #172b27; background: #f1f5f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 42rem; margin: auto; padding: 2rem 1rem 3rem; }
+  header { margin-bottom: 1.5rem; }
+  h1 { font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1.05; margin: .5rem 0 1rem; letter-spacing: -.035em; }
+  h2 { line-height: 1.2; margin-top: 0; }
+  p { margin: .6rem 0; }
+  .brand { color: #215a46; font-weight: 700; }
+  section { background: white; border: 1px solid #d3dfd8; border-radius: 1rem; padding: clamp(1rem, 4vw, 1.6rem); margin: 0 0 1rem; }
+  label { display: block; font-weight: 650; margin-top: .85rem; }
+  input, select, textarea, button { font: inherit; }
+  input, select, textarea { width: 100%; min-width: 0; color: inherit; background: #fff; border: 1px solid #849a8e; border-radius: .5rem; padding: .6rem .7rem; margin-top: .2rem; }
+  textarea { min-height: 10rem; resize: vertical; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .8rem; }
+  .muted { color: #476157; }
+  button { cursor: pointer; min-height: 44px; margin: .3rem .4rem .3rem 0; padding: .6rem .95rem; color: white; background: #1a6149; border: 1px solid #1a6149; border-radius: .55rem; font-weight: 650; }
+  button.secondary { background: white; color: #1a6149; }
+  :focus-visible { outline: 3px solid #1468a1; outline-offset: 2px; }
+  .notice { background: #e9f2eb; padding: .8rem .95rem; border-radius: .6rem; }
+  ul, ol { padding-left: 1.35rem; }
+  .telegram { display: inline-flex; align-items: center; min-height: 44px; padding: .65rem .95rem; color: white; background: #1a6149; border-radius: .55rem; text-decoration: none; font-weight: 650; max-width: 100%; overflow-wrap: anywhere; }
+  .telegram[aria-disabled="true"] { background: #476157; }
+  @media (max-width: 380px) { .grid { grid-template-columns: 1fr; } }
+  main, section { overflow-wrap: anywhere; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="brand">Надёжные Люки <span class="muted">· v2.1</span></p>
+    <h1>Проверка проёма за 5 минут</h1>
+    <p>Узнайте, каких данных не хватает для подбора ревизионного люка. Заполните то, что уже известно. Любое поле можно пропустить.</p>
+    <p class="notice">Это предварительный сбор данных, а не техническое заключение. Размер и модель люка, возможность открывания и доступа к оборудованию уточняются перед заказом. Размер проёма не равен посадочному размеру рамы. Время заполнения зависит от готовности замеров.</p>
+  </header>
+  <noscript><p class="notice">Откройте файл в браузере с поддержкой JavaScript, чтобы получить результат.</p></noscript>
+  <form id="check">
+    <section>
+      <h2>Расскажите о задаче</h2>
+      <label for="name">Как к вам обращаться <span class="muted">(необязательно)</span></label>
+      <input id="name" name="name" maxlength="80">
+      <label for="object">Объект <span class="muted">(необязательно)</span></label>
+      <input id="object" name="object" maxlength="160" placeholder="Например, квартира или ЖК, город — без точного адреса">
+      <label for="role">Ваша роль <span class="muted">(необязательно)</span></label>
+      <select id="role" name="role"><option value="">Не указана</option><option>Дизайнер</option><option>Прораб / подрядчик</option><option>Закупщик / комплектатор</option><option>Собственник</option><option>Другая роль</option></select>
+      <div class="grid">
+        <label>Количество люков<input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" placeholder="Если известно"></label>
+        <label>Желаемый срок<input id="deadline" name="deadline" maxlength="100" placeholder="Дата или период"></label>
+      </div>
+      <p class="muted">Размеры ниже относятся к одному проёму. Если проёмы разные, уточните остальные размеры в сообщении.</p>
+      <label for="contact">Контакт для обратной связи <span class="muted">(необязательно)</span></label>
+      <input id="contact" name="contact" maxlength="160" placeholder="Ваш Telegram, телефон или email">
+      <label for="surface">Какая отделка планируется?</label>
+      <select id="surface" name="surface">
+        <option value="">Пока не знаю</option>
+        <option>Плитка</option><option>Покраска</option><option>Другая отделка</option>
+      </select>
+      <label for="stage">На каком этапе работы?</label>
+      <select id="stage" name="stage">
+        <option value="">Выберите этап</option>
+        <option>Проём пока на чертеже</option><option>Проём уже есть</option><option>Отделка уже выполнена</option>
+      </select>
+    </section>
+    <section>
+      <h2>Запишите размеры</h2>
+      <p class="muted">Укажите размеры самого проёма в миллиметрах. Если проём пока на чертеже, внесите проектные размеры и уточните их на объекте перед заказом.</p>
+      <div class="grid">
+        <label>Ширина, мм<input name="width" type="number" min="1" inputmode="numeric"></label>
+        <label>Высота, мм<input name="height" type="number" min="1" inputmode="numeric"></label>
+      </div>
+      <div id="tile" hidden>
+        <p>Для отделки плиткой запишите размер одной плитки и толщину облицовочного материала.</p>
+        <div class="grid">
+          <label>Ширина плитки, мм<input name="tileWidth" type="number" min="1" inputmode="numeric"></label>
+          <label>Высота плитки, мм<input name="tileHeight" type="number" min="1" inputmode="numeric"></label>
+        </div>
+        <label>Толщина плитки, мм<input name="tileDepth" type="number" min="0.1" step="any" inputmode="decimal"></label>
+      </div>
+    </section>
+    <section>
+      <h2>Проверьте доступ</h2>
+      <label for="access">Что нужно обслуживать за люком?</label>
+      <input id="access" name="access" maxlength="200" placeholder="Например, снять фильтр и перекрыть кран">
+      <label for="obstacle">Что может помешать открыванию?</label>
+      <select id="obstacle" name="obstacle">
+        <option value="">Пока не проверял</option>
+        <option>Видимых препятствий нет</option><option>Рядом стена, мебель или сантехника</option>
+      </select>
+    </section>
+    <p id="save-status" class="muted" role="status">Данные остаются на устройстве.</p>
+    <button type="submit">Получить результат</button>
+  </form>
+  <section id="result" aria-labelledby="result-title" hidden>
+    <h2 id="result-title" tabindex="-1">Результат проверки</h2>
+    <p id="verdict"></p>
+    <ul id="tasks"></ul>
+    <label for="summary">Сводка для подбора</label>
+    <textarea id="summary" readonly></textarea>
+    <button type="button" class="secondary" id="copy">Скопировать сводку</button>
+    <p id="copy-status" role="status"></p>
+    <h3>Как отправить заявку</h3>
+    <ol>
+      <li>Проверьте сводку и нажмите «Скопировать сводку». Если автоматическое копирование недоступно, скопируйте выделенный текст через меню браузера.</li>
+      <li>Нажмите «Отправить заявку в Telegram». Откроется личный рабочий чат Олега. Если текст не подставился, вставьте скопированную сводку вручную.</li>
+      <li>В том же чате прикрепите общий вид проёма, фото оборудования и препятствий рядом. Если есть, добавьте план с размерами и раскладку плитки.</li>
+      <li>Проверьте получателя и нажмите «Отправить» в Telegram. Фотографии из HTML не передаются.</li>
+    </ol>
+    <a id="telegram" class="telegram" role="link" aria-disabled="true">Отправить заявку в Telegram</a>
+    <p id="telegram-status" role="status">Получатель: Олег. Откройте чат и отправьте сводку и фотографии.</p>
+    <p class="muted">Заполнение и формирование сводки работают без интернета. Для отправки нужен интернет и доступ к Telegram. Данные передаются только после вашего действия в Telegram.</p>
+  </section>
+</main>
+<script>
+  const form = document.querySelector('#check');
+  const fields = [...form.elements].filter(field => field.name);
+  const tile = document.querySelector('#tile');
+  const result = document.querySelector('#result');
+  const summary = document.querySelector('#summary');
+  const storageKey = 'nadezhnye-luki-proem-v1';
+  const saveStatus = document.querySelector('#save-status');
+  const telegramRecipient = '+79175900000'; // Личный рабочий Telegram подтверждён владельцем 02.12.2026.
+  const telegramLink = document.querySelector('#telegram');
+  function updateTelegramLink() {
+    if (!telegramRecipient) return;
+    telegramLink.href = 'https://t.me/' + telegramRecipient + '?text=' + encodeURIComponent(summary.value);
+    telegramLink.target = '_blank';
+    telegramLink.rel = 'noopener noreferrer';
+    telegramLink.removeAttribute('aria-disabled');
+    document.querySelector('#telegram-status').textContent = 'Получатель: Олег, ' + telegramRecipient + '. Кнопка открывает чат; сообщение отправляете вы.';
+  }
+  telegramLink.addEventListener('click', event => {
+    if (!telegramRecipient || !prepareSummary()) event.preventDefault();
+  });
+
+  // Prevent accidental native stepping without changing layout or entered values.
+  // Cover every numeric field, including quantity and tile dimensions/thickness.
+  for (const field of fields.filter(field => field.type === 'number')) {
+    field.addEventListener('wheel', event => {
+      if (document.activeElement === field && event.cancelable) event.preventDefault();
+    }, { passive: false });
+    field.addEventListener('keydown', event => {
+      if (event.key === 'ArrowUp' || event.key === 'ArrowDown') event.preventDefault();
+    });
+  }
+  // A focused select can also change silently while scrolling over it.
+  for (const field of fields.filter(field => field.tagName === 'SELECT')) {
+    field.addEventListener('wheel', event => {
+      if (document.activeElement === field && event.cancelable) event.preventDefault();
+    }, { passive: false });
+  }
+
+  function prepareSummary() {
+    showTileFields();
+    if (!form.reportValidity()) return false;
+    showResult();
+    return true;
+  }
+
+  function values() {
+    return Object.fromEntries(fields.map(field => [field.name, field.value.trim()]));
+  }
+
+  function showTileFields() {
+    tile.hidden = form.elements.surface.value !== 'Плитка';
+    for (const field of tile.querySelectorAll('input')) field.disabled = tile.hidden;
+  }
+
+  function restore() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+      for (const field of fields) {
+        if (typeof saved[field.name] === 'string') field.value = saved[field.name];
+      }
+      saveStatus.textContent = 'Черновик автоматически сохраняется в этом браузере.';
+    } catch {
+      saveStatus.textContent = 'Браузер не поддерживает сохранение черновика для этого файла. Скопируйте сводку перед закрытием.';
+    }
+  }
+
+  function showResult() {
+    const data = values();
+    const missing = [];
+    if (!data.stage) missing.push('Укажите, есть ли проём на объекте или размеры пока проектные.');
+    if (!data.surface) missing.push('Уточните вид отделки.');
+    if (!data.width) missing.push('Запишите ширину проёма.');
+    if (!data.height) missing.push('Запишите высоту проёма.');
+    if (!tile.hidden && (!data.tileWidth || !data.tileHeight || !data.tileDepth)) {
+      missing.push('Уточните размеры и толщину плитки.');
+    }
+    if (!data.access) missing.push('Запишите, к чему нужен доступ и что нужно делать при обслуживании.');
+    if (!data.obstacle) missing.push('Осмотрите место открывания и отметьте ближайшие препятствия.');
+
+    const tasks = [...missing];
+    if (data.stage === 'Проём пока на чертеже') {
+      tasks.push('Перед заказом сверьте проектные размеры с фактическими.');
+    }
+    if (data.obstacle === 'Рядом стена, мебель или сантехника') {
+      tasks.push('Приложите фото или план и отметьте, с какой стороны расположено препятствие.');
+    }
+    if (!tile.hidden) tasks.push('Если есть раскладка плитки, приложите её к заявке.');
+
+    document.querySelector('#verdict').textContent = missing.length
+      ? 'Перед подбором уточните данные из списка.'
+      : 'Сведения для начала обсуждения собраны. Техническое соответствие и возможность обслуживания ещё нужно проверить.';
+    document.querySelector('#tasks').replaceChildren(...tasks.map(task => {
+      const item = document.createElement('li');
+      item.textContent = task;
+      return item;
+    }));
+
+    const unknown = 'уточнить';
+    summary.value = [
+      'Заявка на подбор ревизионного люка — Надёжные Люки · v2.1',
+      'Объект: ' + (data.object || unknown),
+      'Роль: ' + (data.role || unknown),
+      'Количество люков: ' + (data.quantity || unknown),
+      'Желаемый срок: ' + (data.deadline || unknown),
+      'Обратная связь: ' + (data.contact || 'ответить в этом чате'),
+      data.name && 'Имя: ' + data.name,
+      'Этап: ' + (data.stage || unknown),
+      'Отделка: ' + (data.surface || unknown),
+      'Проём, ширина × высота: ' + (data.width || '?') + ' × ' + (data.height || '?') + ' мм',
+      !tile.hidden && 'Плитка, ширина × высота: ' + (data.tileWidth || '?') + ' × ' + (data.tileHeight || '?') + ' мм, толщина ' + (data.tileDepth || '?') + ' мм',
+      'Доступ: ' + (data.access || unknown),
+      'Препятствия: ' + (data.obstacle || unknown),
+      tasks.length && 'Что уточнить или приложить: ' + tasks.join(' ')
+    ].filter(Boolean).join('\n');
+    updateTelegramLink();
+    document.querySelector('#copy-status').textContent = '';
+    result.hidden = false;
+  }
+
+  restore();
+  showTileFields();
+
+  function handleInput() {
+    showTileFields();
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(values()));
+    } catch {
+      saveStatus.textContent = 'Черновик не сохранился. Скопируйте сводку перед закрытием.';
+    }
+    if (!result.hidden && form.checkValidity()) showResult();
+    else result.hidden = true;
+  }
+  form.addEventListener('input', handleInput);
+  form.addEventListener('change', handleInput);
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    showResult();
+    document.querySelector('#result-title').focus();
+  });
+
+  document.querySelector('#copy').addEventListener('click', async () => {
+    if (!prepareSummary()) return;
+    const status = document.querySelector('#copy-status');
+    try {
+      await navigator.clipboard.writeText(summary.value);
+      status.textContent = 'Сводка скопирована.';
+    } catch {
+      summary.focus();
+      summary.select();
+      status.textContent = 'Сводка выделена. Скопируйте её через меню браузера.';
+    }
+  });
+</script>
+</body>
+</html>
