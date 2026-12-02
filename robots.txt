@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://povmos-star.github.io/nadezhnye-lyuki-proem/sitemap.xml
